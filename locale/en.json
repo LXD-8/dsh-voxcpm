@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "VoxCPM speech",
+    "description": "Synthesize speech with the local VoxCPM CLI: text to speech, reference-audio cloning, batch generation, with playback in the sidebar."
+  }
+}

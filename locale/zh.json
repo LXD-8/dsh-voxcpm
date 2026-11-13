@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "VoxCPM 语音",
+    "description": "在本机调用 VoxCPM CLI 合成语音：文字转语音、参考音频克隆、批量合成，并可在侧边栏直接试听。"
+  }
+}

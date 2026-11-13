@@ -1,0 +1,5 @@
+# VoxCPM bundle patch: one Host row that registers the `voxcpm` tool and the
+# panel API routes, plus the Web client half declared in package.json.
+- insert:
+    - id: dsh-voxcpm
+      name: 'dsh-voxcpm'
