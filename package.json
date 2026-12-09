@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Local VoxCPM speech synthesis inside DSH: a sidebar panel and a model-facing tool over the installed VoxCPM CLI.",
+  "engines": {
+    "dsh": ">=0.2.1"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
