@@ -6,7 +6,7 @@
 - **侧边栏面板**：输入文字，可选音色描述，点一下就在页面里播放合成结果。
 - **`voxcpm` 工具**：让智能体自己合成语音、克隆参考音频、批量生成。
 - **离线运行**：直接使用 `/Applications/VoxCPM.app` 自带的 CPython 和
-  VoxCPM2 模型，不联网、不下载。
+  VoxCPM2 模型，合成时不联网、不下载（只有「检查更新」会访问 PyPI）。
 
 ![VoxCPM 语音侧边栏入口](docs/sidebar-entry.png)
 
@@ -39,7 +39,8 @@ plugin_manager install_bundle github:LXD-8/dsh-voxcpm
 2. 可选填写「音色控制」，例如 `年轻女声，温暖温柔，略带微笑`。
 3. 需要复现同一段音频时，展开「高级参数」设置随机种子。
 4. 点「合成语音」。结果会保存到 `~/Downloads/VoxCPM`，并直接在页面里播放。
-5. 「检查更新」调用 VoxCPM.app 自带的更新检查，显示当前版本与线上版本的关系。
+5. 「检查更新」调用 `voxcpm version --check --json`，显示本机安装的
+   `voxcpm` 包与 PyPI 上最新版本的关系（需要联网）。
 
 ## 工具
 
@@ -92,7 +93,8 @@ plugin_manager install_bundle github:LXD-8/dsh-voxcpm
 - `client.js`（Web）：一个 `main` 面板和一个 `sidebar.panellist` 图标，使用
   DSH 的设计变量（`--dsw-alias-*`、`--dsw-radius-*`）适配明暗主题。
 - 生成过程串行化：模型加载需要几秒，并发只会让每次更慢。
-- 面板路由校验同源请求；音频路由只接受内存中登记过的 id，不暴露任意文件。
+- 面板路由校验同源请求；`/voxcpm/api/check` 只接受 `POST`，避免跨站 GET
+  触发检查；音频路由只接受内存中登记过的 id，不暴露任意文件。
 
 ## 开发
 
@@ -102,4 +104,5 @@ node --check client.js
 node --test tests/*.test.mjs
 ```
 
-`tests/args.test.mjs` 覆盖参数拼装、时长解析和文件名生成，不会加载模型。
+`tests/args.test.mjs` 覆盖参数拼装、时长解析和文件名生成，`tests/routes.test.mjs`
+覆盖更新检查路由的 `POST` 与同源限制，都不会加载模型。

@@ -194,7 +194,8 @@ window.__ModuleLoader__.load({
     }
 
     /** JSON request helper with a readable failure message. */
-    async function requestJson(url, options) {      const response = await fetch(url, options)
+    async function requestJson(url, options) {
+      const response = await fetch(url, options)
       let data = {}
       try {
         data = await response.json()
@@ -217,7 +218,10 @@ window.__ModuleLoader__.load({
     function describeUpdate(data, t) {
       if (data === null || typeof data !== 'object') return t('update.unknown')
       const status = typeof data.status === 'string' ? data.status : ''
-      const current = typeof data.current === 'string' ? data.current : ''
+      // The CLI reports `installed`; older app-side payloads used `current`.
+      const current = typeof data.current === 'string'
+        ? data.current
+        : typeof data.installed === 'string' ? data.installed : ''
       const latest = typeof data.latest === 'string' ? data.latest : ''
       const key = {
         'up-to-date': 'update.latest',
@@ -325,7 +329,7 @@ window.__ModuleLoader__.load({
       const check = async () => {
         setNotice(t('update.checking'))
         try {
-          const data = await requestJson(CHECK_PATH)
+          const data = await requestJson(CHECK_PATH, { method: 'POST' })
           setNotice(describeUpdate(data, t))
         } catch (failure) {
           setNotice(t('update.failed', { message: String(failure && failure.message ? failure.message : failure) }))

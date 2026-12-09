@@ -1,6 +1,6 @@
 {
   "name": "dsh-voxcpm",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Local VoxCPM speech synthesis inside DSH: a sidebar panel and a model-facing tool over the installed VoxCPM CLI.",
